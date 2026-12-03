@@ -7,7 +7,7 @@
    ========================================================== */
 
 /* ---------- Dirección de la API (backend con MySQL) ---------- */
-const API = 'http://localhost:3000/api';
+const API_URL = 'https://deaquialla.onrender.com';
 
 /* ---------- Rutas (datos de respaldo; se reemplazan con los de la base de datos) ---------- */
 let RUTAS = {
