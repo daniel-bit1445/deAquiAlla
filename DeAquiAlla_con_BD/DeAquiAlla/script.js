@@ -7,9 +7,7 @@
    ========================================================== */
 
 /* ---------- Dirección de la API (backend con MySQL) ---------- */
-const API_URL = 'https://onrender.com';
-const API = 'https://onrender.com/api';
-
+const API = 'https://onrender.com';
 
 /* ---------- Rutas (datos de respaldo; se reemplazan con los de la base de datos) ---------- */
 let RUTAS = {
