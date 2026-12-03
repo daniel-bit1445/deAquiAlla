@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserva tu pasaje en línea con De Aqui Alla.">
+  <meta name="keywords" content="transporte, buses, pasajes, Lima, Huancayo, Jauja">
+  <meta name="author" content="De Aqui Alla">
+  <meta name="theme-color" content="darkblue">
+  <title>De Aqui Alla | Reservar pasaje</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="header">
+    <a class="logo" href="index.html">
+      <img src="img/logo.png" alt="Logo De Aqui Alla">
+      <span>De Aqui Alla</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menú principal">
+      <ul class="nav-list">
+        <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+        <li><a href="horarios.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Rutas y horarios</a></li>
+        <li><a href="registro.html" aria-current="page"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Reservar pasaje</a></li>
+        <li><a href="nosotros.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Nosotros</a></li>
+        <li><a href="contacto.html"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <h1>Reserva tu pasaje</h1>
+    <p>Completa el formulario y te confirmaremos tu reserva por correo electrónico.</p>
+  </section>
+
+  <main class="main" id="contenido">
+    <section class="section">
+      <div class="form-container form-ancho">
+        <form id="form-reserva" action="#" method="post">
+          <fieldset>
+            <legend>Datos del pasajero</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nombre">Nombres:</label>
+                <input type="text" id="nombre" name="nombre" autocomplete="given-name" required>
+              </div>
+              <div class="form-group">
+                <label for="apellido">Apellidos:</label>
+                <input type="text" id="apellido" name="apellido" autocomplete="family-name" required>
+              </div>
+              <div class="form-group">
+                <label for="dni">DNI:</label>
+                <input type="text" id="dni" name="dni" minlength="8" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" placeholder="8 dígitos" title="El DNI debe tener exactamente 8 dígitos numéricos" required>
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" pattern="[0-9]{9}" minlength="9" maxlength="9" inputmode="numeric" autocomplete="tel" placeholder="9 dígitos" required>
+              </div>
+              <div class="form-group completo">
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo" autocomplete="email" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Datos del viaje</legend>
+            <div class="form-grid">
+              <div class="form-group completo">
+                <label for="ruta">Ruta:</label>
+                <select id="ruta" name="ruta" required>
+                  <option value="">-- Selecciona una ruta --</option>
+                  <option value="lima-huancayo">Lima - Huancayo</option>
+                  <option value="huancayo-lima">Huancayo - Lima</option>
+                  <option value="lima-jauja">Lima - Jauja</option>
+                  <option value="jauja-lima">Jauja - Lima</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fecha">Fecha de viaje:</label>
+                <input type="date" id="fecha" name="fecha" required>
+              </div>
+              <div class="form-group">
+                <label for="pasajes">Cantidad de pasajes:</label>
+                <input type="number" id="pasajes" name="pasajes" min="1" max="10" value="1" required>
+              </div>
+              <div class="resumen completo" aria-live="polite">
+                <p>Precio por pasaje: <strong>S/ <span id="precio-unit">0.00</span></strong></p>
+                <p>Total a pagar: <strong>S/ <span id="total">0.00</span></strong></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Confirmación</legend>
+            <div class="form-group">
+              <span class="etiqueta">Confirmar mi reserva por:</span>
+              <div class="opciones">
+                <div class="form-check">
+                  <input type="radio" id="conf-correo" name="confirmacion" value="correo" checked>
+                  <label for="conf-correo">Correo electrónico</label>
+                </div>
+                <div class="form-check">
+                  <input type="radio" id="conf-telefono" name="confirmacion" value="telefono">
+                  <label for="conf-telefono">Teléfono</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="observaciones">Observaciones (opcional):</label>
+              <textarea id="observaciones" name="observaciones" rows="3"></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="terminos" name="terminos" required>
+              <label for="terminos">Acepto los términos y condiciones del servicio</label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-enviar"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Confirmar reserva</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h2>De Aqui Alla</h2>
+        <p>Conectamos ciudades con <strong>comodidad</strong>, <strong>puntualidad</strong> y <strong>seguridad</strong>.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <address>
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Av. Principal 123,<br>
+          Jauja, Junín<br>
+          <a href="mailto:contacto@DeAquiAlla.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> contacto@DeAquiAlla.com</a>
+        </address>
+      </div>
+      <div>
+        <h2>Enlaces</h2>
+        <p><a href="horarios.html">Rutas y horarios</a></p>
+        <p><a href="registro.html">Reservar pasaje</a></p>
+        <p><a href="nosotros.html">Nosotros</a></p>
+      </div>
+    </div>
+    <p class="copy"><small>&copy; 2026 De Aqui Alla. Todos los derechos reservados.</small></p>
+  </footer>
+
+  <!-- Ventana flotante (modal) de reserva confirmada -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <i class="fa-solid fa-circle-check modal-icono" aria-hidden="true"></i>
+      <h2 id="modal-titulo">¡Reserva confirmada!</h2>
+      <p id="modal-texto"></p>
+      <div class="modal-botones">
+        <button type="button" class="btn" id="btn-descargar"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Descargar boleta (PDF)</button>
+        <button type="button" class="btn btn-secundario" id="btn-cerrar">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="De Aqui Alla: transporte interprovincial seguro y puntual entre Lima, Huancayo y Jauja.">
+  <meta name="keywords" content="transporte, buses, pasajes, Lima, Huancayo, Jauja">
+  <meta name="author" content="De Aqui Alla">
+  <meta name="theme-color" content="darkblue">
+  <title>De Aqui Alla | Inicio</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="header">
+    <a class="logo" href="index.html">
+      <img src="img/logo.png" alt="Logo De Aqui Alla">
+      <span>De Aqui Alla</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menú principal">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+        <li><a href="horarios.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Rutas y horarios</a></li>
+        <li><a href="registro.html"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Reservar pasaje</a></li>
+        <li><a href="nosotros.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Nosotros</a></li>
+        <li><a href="contacto.html"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contacto</a></li>
+        <li><a href="reportes.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Reportes</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Viaja seguro, viaja con De Aqui Alla</h1>
+    <p>Conectamos ciudades con comodidad, puntualidad y los <strong>mejores precios</strong> del mercado.</p>
+    <div class="hero-botones">
+      <a class="btn" href="registro.html"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Reservar pasaje</a>
+      <a class="btn btn-borde" href="#rutas"><i class="fa-solid fa-route" aria-hidden="true"></i> Ver rutas</a>
+    </div>
+
+    <!-- Vector SVG animado -->
+    <svg class="bus-svg" viewBox="0 0 160 70" role="img" aria-label="Bus de De Aqui Alla">
+      <rect x="5" y="10" width="145" height="40" rx="8" fill="orange"/>
+      <rect x="15" y="17" width="25" height="14" rx="2" fill="lightblue"/>
+      <rect x="48" y="17" width="25" height="14" rx="2" fill="lightblue"/>
+      <rect x="81" y="17" width="25" height="14" rx="2" fill="lightblue"/>
+      <rect x="114" y="17" width="28" height="22" rx="2" fill="lightblue"/>
+      <rect x="5" y="40" width="145" height="4" fill="darkblue"/>
+      <g class="rueda">
+        <circle cx="38" cy="52" r="10" fill="black"/>
+        <circle cx="38" cy="52" r="4" fill="white"/>
+        <line x1="38" y1="44" x2="38" y2="60" stroke="white" stroke-width="2"/>
+      </g>
+      <g class="rueda">
+        <circle cx="120" cy="52" r="10" fill="black"/>
+        <circle cx="120" cy="52" r="4" fill="white"/>
+        <line x1="120" y1="44" x2="120" y2="60" stroke="white" stroke-width="2"/>
+      </g>
+    </svg>
+  </section>
+
+  <main class="main" id="contenido">
+    <section class="section">
+      <h2>¿Por qué elegirnos?</h2>
+      <p>Viajamos <strong>todos los días</strong> y puedes reservar <em>en línea</em> en pocos minutos.</p>
+      <ul class="cards">
+        <li class="card"><i class="fa-solid fa-bus" aria-hidden="true"></i><h3>Flota moderna</h3><p>Unidades con mantenimiento constante.</p></li>
+        <li class="card"><i class="fa-solid fa-id-card" aria-hidden="true"></i><h3>Choferes certificados</h3><p>Personal capacitado para tu seguridad.</p></li>
+        <li class="card"><i class="fa-solid fa-laptop" aria-hidden="true"></i><h3>Reserva en línea</h3><p>Compra tu pasaje desde cualquier lugar.</p></li>
+        <li class="card"><i class="fa-solid fa-headset" aria-hidden="true"></i><h3>Atención 24 horas</h3><p>Estamos disponibles cuando nos necesites.</p></li>
+      </ul>
+    </section>
+
+    <section class="section" id="como-reservar">
+      <h2>Reserva en 3 pasos</h2>
+      <ol class="pasos">
+        <li>Elige tu <strong>ruta</strong> y la fecha de viaje.</li>
+        <li>Completa tus <strong>datos</strong> en el formulario.</li>
+        <li>Recibe la <strong>confirmación</strong> en tu correo.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="rutas">
+      <h2>Nuestras rutas principales</h2>
+      <ul class="cards cards-rutas">
+        <li class="card"><i class="fa-solid fa-route" aria-hidden="true"></i><h3>Lima &rarr; Huancayo</h3><p>Salida 07:00 am</p><p class="precio">S/ 45.00</p></li>
+        <li class="card"><i class="fa-solid fa-route" aria-hidden="true"></i><h3>Huancayo &rarr; Lima</h3><p>Salida 09:00 pm</p><p class="precio">S/ 45.00</p></li>
+        <li class="card"><i class="fa-solid fa-route" aria-hidden="true"></i><h3>Lima &rarr; Jauja</h3><p>Salida 08:30 am</p><p class="precio">S/ 40.00</p></li>
+        <li class="card"><i class="fa-solid fa-route" aria-hidden="true"></i><h3>Jauja &rarr; Lima</h3><p>Salida 10:00 pm</p><p class="precio">S/ 40.00</p></li>
+      </ul>
+
+      <figure class="media-box">
+        <!-- Imagen responsiva: en pantallas pequeñas se carga la versión móvil -->
+        <picture>
+          <source media="(max-width: 600px)" srcset="img/bus-frontal-movil.jpg">
+          <img src="img/bus-frontal.jpg" alt="Bus de la empresa De Aqui Alla en carretera" width="1200" height="600" loading="lazy">
+        </picture>
+        <figcaption class="media-caption">Unidades disponibles todos los días</figcaption>
+      </figure>
+
+      <p>Consulta nuestros <a href="horarios.html">horarios completos</a> o realiza tu <a href="registro.html">reserva de pasaje</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h2>De Aqui Alla</h2>
+        <p>Conectamos ciudades con <strong>comodidad</strong>, <strong>puntualidad</strong> y <strong>seguridad</strong>.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <address>
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Av. Principal 123,<br>
+          Jauja, Junín<br>
+          <a href="mailto:contacto@DeAquiAlla.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> contacto@DeAquiAlla.com</a>
+        </address>
+      </div>
+      <div>
+        <h2>Enlaces</h2>
+        <p><a href="horarios.html">Rutas y horarios</a></p>
+        <p><a href="registro.html">Reservar pasaje</a></p>
+        <p><a href="nosotros.html">Nosotros</a></p>
+      </div>
+    </div>
+    <p class="copy"><small>&copy; 2026 De Aqui Alla. Todos los derechos reservados.</small></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - De Aquí Allá</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .contenedor-reportes { max-width: 1000px; margin: 30px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #003366; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .btn-imprimir { background: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="contenedor-reportes">
+        <h1>Reportes de Gestión - De Aquí Allá</h1>
+        <button class="btn-imprimir" onclick="window.print()">Imprimir / Guardar PDF</button>
+
+        <h2>1. Resumen de Ventas por Ruta</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Reservas</th>
+                    <th>Boletos Vendidos</th>
+                    <th>Total Recaudado (S/)</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-rutas"></tbody>
+        </table>
+
+        <h2>2. Detalle de Pasajeros y Reservas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Boleta</th>
+                    <th>DNI</th>
+                    <th>Pasajero</th>
+                    <th>Ruta</th>
+                    <th>Fecha Viaje</th>
+                    <th>Cant.</th>
+                    <th>Total (S/)</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-reservas"></tbody>
+        </table>
+        <a href="index.html">← Volver al inicio</a>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000';
+
+        async function cargarReportes() {
+            const resRutas = await fetch(`${API_URL}/api/reportes/ventas-ruta`);
+            const rutas = await resRutas.json();
+            document.getElementById('tabla-rutas').innerHTML = rutas.map(r => `
+                <tr>
+                    <td>${r.Origen}</td>
+                    <td>${r.Destino}</td>
+                    <td>${r.TotalReservas}</td>
+                    <td>${r.BoletosVendidos}</td>
+                    <td>S/ ${Number(r.TotalRecaudado).toFixed(2)}</td>
+                </tr>
+            `).join('');
+
+            const resReservas = await fetch(`${API_URL}/api/reportes/reservas`);
+            const reservas = await resReservas.json();
+            document.getElementById('tabla-reservas').innerHTML = reservas.map(res => `
+                <tr>
+                    <td>${res.NumeroBoleta || 'S/N'}</td>
+                    <td>${res.Dni}</td>
+                    <td>${res.Pasajero}</td>
+                    <td>${res.Ruta}</td>
+                    <td>${res.FechaViaje}</td>
+                    <td>${res.Cantidad}</td>
+                    <td>S/ ${Number(res.Total).toFixed(2)}</td>
+                </tr>
+            `).join('');
+        }
+
+        cargarReportes();
+    </script>
+</body>
+</html>
